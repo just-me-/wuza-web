@@ -1,14 +1,12 @@
-import {AfterViewInit, Directive, ElementRef, Input} from '@angular/core'
-import {SwiperContainer} from 'swiper/swiper-element'
+import { AfterViewInit, Directive, ElementRef, Input, inject } from '@angular/core'
+import {SwiperContainer} from 'swiper/element'
 import {SwiperOptions} from 'swiper/types'
 
-@Directive({
-  selector: '[wuzaSwiper]'
-})
+@Directive({ selector: '[wuzaSwiper]' })
 export class SwiperDirective implements AfterViewInit {
-  @Input() config?: SwiperOptions
+  private readonly el = inject<ElementRef<SwiperContainer>>(ElementRef)
 
-  constructor(private el: ElementRef<SwiperContainer>) { }
+  @Input() config?: SwiperOptions
 
   ngAfterViewInit(): void {
     Object.assign(this.el.nativeElement, this.config)

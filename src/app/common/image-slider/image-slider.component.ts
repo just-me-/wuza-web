@@ -1,12 +1,18 @@
-import {AfterViewInit, Component, ElementRef, Input, ViewChild} from '@angular/core'
+import {AfterViewInit, CUSTOM_ELEMENTS_SCHEMA, Component, ElementRef, Input, ViewChild} from '@angular/core'
 import {ImageSliderImage} from './image-slider-image'
-import {SwiperContainer} from 'swiper/swiper-element'
+import {SwiperContainer} from 'swiper/element'
 import {SwiperOptions} from 'swiper/types'
+import { SwiperDirective } from './swiper.directive'
+import { register } from 'swiper/element/bundle'
+
+register()
 
 @Component({
-  selector: 'wuza-image-slider',
-  templateUrl: './image-slider.component.html',
-  styleUrls: ['./image-slider.component.scss']
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    selector: 'wuza-image-slider',
+    templateUrl: './image-slider.component.html',
+    styleUrls: ['./image-slider.component.scss'],
+    imports: [SwiperDirective]
 })
 export class ImageSliderComponent implements AfterViewInit {
   @ViewChild('swiper') swiper!: ElementRef<SwiperContainer>

@@ -1,17 +1,18 @@
-import {AfterViewInit, Directive, ElementRef, HostListener} from '@angular/core'
+import { AfterViewInit, Directive, ElementRef, HostListener, inject } from '@angular/core'
 
 @Directive({
   selector: '[wuzaSlideInto]',
   standalone: true
 })
 export class SlideIntoDirective implements AfterViewInit {
+  private readonly el = inject(ElementRef)
 
-  @HostListener('document:scroll', ['$event'])
+  @HostListener('document:scroll')
   public onViewportScroll() {
     this.checkVisibility()
   }
 
-  constructor(private el: ElementRef) {
+  constructor() {
     this.el.nativeElement.classList.add('wuza-slide-into')
   }
 

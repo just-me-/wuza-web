@@ -1,11 +1,13 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { SlideIntoDirective } from '../../../common/directives/slide-into.directive'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
 
 @Component({
-  selector: 'wuza-teso-addons',
-  templateUrl: './teso-addons.component.html',
-  styles: [
-  ]
+    selector: 'wuza-teso-addons',
+    templateUrl: './teso-addons.component.html',
+    styles: [],
+    imports: [SlideIntoDirective, ImageSliderComponent]
 })
 export class TesoAddonsComponent {
   imagesRez: ImageSliderImage[] = [

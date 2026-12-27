@@ -1,8 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core'
 
-@Pipe({
-  name: 'recipeImgSrc'
-})
+@Pipe({ name: 'recipeImgSrc' })
 export class RecipeImgSrcPipe implements PipeTransform {
 
   private imgAssetsPath = '/assets/img/recipes/'

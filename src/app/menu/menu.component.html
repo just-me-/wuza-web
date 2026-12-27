@@ -2,18 +2,18 @@
 
   <a routerLink="/home" class="navbar-brand no-padding no-margin">
     <div class="animated-logo">
-        <div class="logo-text">Wuza</div>
+      <div class="logo-text">Wuza</div>
     </div>
   </a>
 
-  <button #navbarToggler type="button"
-    class="navbar-toggler collapsed" [class.collapsed]="isBurgerNavCollapsed"
+  <button type="button"
+    class="navbar-toggler collapsed" [class.collapsed]="isBurgerNavCollapsed()"
     data-toggle="collapse" data-target="#navbar"
     aria-controls="navbar"
     aria-label="Navigation"
-    (click)="isBurgerNavCollapsed = !isBurgerNavCollapsed"
-    [attr.aria-expanded]="!isBurgerNavCollapsed"
-  >
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="!isBurgerNavCollapsed()"
+    >
     <div id="menu-border">
       <svg class="ham hamRotate" viewBox="0 0 100 100" width="40" height="40">
         <path class="line top" d="m 30,33 h 40 c 3.722839,0 7.5,3.126468 7.5,8.578427 0,5.451959 -2.727029,8.421573 -7.5,8.421573 h -20" />
@@ -23,14 +23,16 @@
     </div>
   </button>
 
-  <div id="navbar" class="collapse navbar-collapse" [class.show]="!isBurgerNavCollapsed">
-      <ul class="nav navbar-nav">
-        <li *ngFor="let entry of menuEntries" class="nav-item" routerLinkActive="active">
+  <div id="navbar" class="collapse navbar-collapse" [class.show]="!isBurgerNavCollapsed()">
+    <ul class="nav navbar-nav">
+      @for (entry of menuEntries; track entry) {
+        <li class="nav-item" routerLinkActive="active">
           <a [routerLink]="entry.path" class="nav-link">
             <wuza-icon [icon]="entry.icon" [size]="14"></wuza-icon>
             <span class="menu_titel middle">{{entry.name}}</span>
           </a>
         </li>
-      </ul>
+      }
+    </ul>
   </div>
 </nav>

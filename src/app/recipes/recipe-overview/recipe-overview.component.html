@@ -8,11 +8,13 @@
 <!-- Filters: Alle, Hauptspeise, Beilage, Dessert, Apéro, ICON SHUFFLE <i class="material-icons md-14">shuffle</i> -->
 
 <section class="recipes">
-  <div class="recipe" *ngFor="let entry of entries">
-    <a [routerLink]="entry.link">
-      <img [src]="entry.link | recipeImgSrc" [alt]="entry.name + ' Titelbild'">
-      <span>{{entry.name}}</span>
-    </a>
-  </div>
+  @for (entry of entries; track entry) {
+    <div class="recipe">
+      <a [routerLink]="entry.link">
+        <img [src]="entry.link | recipeImgSrc" [alt]="entry.name + ' Titelbild'">
+        <span>{{entry.name}}</span>
+      </a>
+    </div>
+  }
 </section>
 

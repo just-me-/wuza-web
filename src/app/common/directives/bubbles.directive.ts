@@ -1,12 +1,13 @@
-import {AfterViewInit, Directive, ElementRef} from '@angular/core'
+import { AfterViewInit, Directive, ElementRef, inject } from '@angular/core'
 
 @Directive({
   selector: '[wuzaBubbles]',
   standalone: true
 })
 export class BubblesDirective implements AfterViewInit {
+  private readonly el = inject(ElementRef)
 
-  constructor(private el: ElementRef) {
+  constructor() {
     this.el.nativeElement.classList.add('bubbles')
   }
 

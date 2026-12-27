@@ -1,10 +1,9 @@
-import { NgModule } from '@angular/core'
-import { RouterModule, Routes } from '@angular/router'
+import { Routes } from '@angular/router'
 import {HomeComponent} from './home/home.component'
 import {NotFoundComponent} from './not-found/not-found.component'
 import {ImpressumComponent} from './impressum/impressum.component'
 
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '', component: HomeComponent
   },
@@ -15,21 +14,12 @@ const routes: Routes = [
   },
   {
     path: 'rezepte',
-    loadChildren: () => import('./recipes/recipes.module').then(m => m.RecipesModule)
+    loadChildren: () => import('./recipes/recipes.routes').then(m => m.routes)
   },
   {
     path: 'projekte',
-    loadChildren: () => import('./projects/projects.module').then(m => m.ProjectsModule)
+    loadChildren: () => import('./projects/projects.routes').then(m => m.routes)
   },
   { path: 'impressum', component: ImpressumComponent},
   { path: '**', pathMatch: 'full', component: NotFoundComponent}
 ]
-
-@NgModule({
-  imports: [
-    RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })
-  ],
-
-  exports: [RouterModule]
-})
-export class AppRoutingModule { }

@@ -1,11 +1,14 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { GithubRibbonComponent } from '../../../common/github-ribbon/github-ribbon.component'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
+import { SlideIntoDirective } from '../../../common/directives/slide-into.directive'
 
 @Component({
-  selector: 'wuza-wuza',
-  templateUrl: './wuza.component.html',
-  styles: [
-  ]
+    selector: 'wuza-wuza',
+    templateUrl: './wuza.component.html',
+    styles: [],
+    imports: [GithubRibbonComponent, ImageSliderComponent, SlideIntoDirective]
 })
 export class WuzaComponent {
 

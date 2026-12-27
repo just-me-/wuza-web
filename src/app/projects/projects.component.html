@@ -11,18 +11,27 @@
 
   <!-- all projects -->
   <ul class="timeline noselect">
-    <li *ngFor="let project of projects; let i = index">
+    @for (project of projects; track project; let i = $index) {
+      <li>
         <div [ngClass]="{'direction-l': 0 === i % 2, 'direction-r': 0 !== i % 2}">
-            <div class="flag-wrapper">
-                <span class="flag">
-                  <a *ngIf="project.link; else noLink" class="colorful" [routerLink]="project.link">{{project.title}}</a>
-                  <ng-template #noLink>{{project.title}}</ng-template>
-                </span>
-                <span *ngIf="project.time" class="time-wrapper"><span class="time">{{project.time}}</span></span>
-            </div>
-          <div *ngIf="project.content" class="desc" wuzaSlideInto>{{project.content}}</div>
+          <div class="flag-wrapper">
+            <span class="flag">
+              @if (project.link) {
+                <a class="colorful" [routerLink]="project.link">{{project.title}}</a>
+              } @else {
+                {{project.title}}
+              }
+            </span>
+            @if (project.time) {
+              <span class="time-wrapper"><span class="time">{{project.time}}</span></span>
+            }
+          </div>
+          @if (project.content) {
+            <div class="desc" wuzaSlideInto>{{project.content}}</div>
+          }
         </div>
-    </li>
+      </li>
+    }
   </ul>
 
 </div>

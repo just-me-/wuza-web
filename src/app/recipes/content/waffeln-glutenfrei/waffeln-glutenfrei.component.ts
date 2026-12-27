@@ -1,8 +1,10 @@
 import { Component } from '@angular/core'
+import { RecipeComponent } from '../../recipe/recipe.component'
 
 @Component({
-  selector: 'wuza-waffeln',
-  templateUrl: './waffeln-glutenfrei.component.html',
+    selector: 'wuza-waffeln',
+    templateUrl: './waffeln-glutenfrei.component.html',
+    imports: [RecipeComponent]
 })
 export class WaffelnGlutenfreiComponent {
   ingredients: string[] = [

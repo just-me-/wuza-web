@@ -152,10 +152,10 @@ h1, h2, h3, h4 {
 
 /* menu */
 .navbar {
-    background: rgba(red($nav-bg-color-to), green($nav-bg-color-to), blue($nav-bg-color-to), $nav-bg-alpha);
+    background: rgba($nav-bg-color-to, $nav-bg-alpha);
     background: linear-gradient(
-                    rgba(red($nav-bg-color-from), green($nav-bg-color-from), blue($nav-bg-color-from), $nav-bg-alpha),
-                    rgba(red($nav-bg-color-to), green($nav-bg-color-to), blue($nav-bg-color-to), $nav-bg-alpha)
+                    rgba($nav-bg-color-from, $nav-bg-alpha),
+                    rgba($nav-bg-color-to, $nav-bg-alpha)
                 );
     @media (max-width: 768px) {
         background: $nav-bg-color-from;
@@ -170,7 +170,7 @@ h1, h2, h3, h4 {
         transition: background-color .25s, color .25s;
         &:hover {
             color: #373737;
-            background: rgba(red($main-bg-color), green($main-bg-color), blue($main-bg-color), $main-bg-alpha);
+            background: rgba($main-bg-color, $main-bg-alpha);
         }
       & > span {
         display: inline-block;
@@ -369,7 +369,7 @@ body, .navbar {
 }
 
 .main {
-    background-color: rgba(red($main-bg-color), green($main-bg-color), blue($main-bg-color), $main-bg-alpha);
+    background-color: rgba($main-bg-color, $main-bg-alpha);
     border-radius: 0 0 15px 15px;
     padding: 40px;
     @media (max-width: 768px) {
@@ -417,7 +417,7 @@ body, .navbar {
     }
     .footer {
         padding: 2px 5px;
-        background-color: rgba(red($nav-bg-color-to), green($nav-bg-color-to), blue($nav-bg-color-to), $nav-bg-alpha);
+        background-color: rgba($nav-bg-color-to, $nav-bg-alpha);
         color: #FFFFFF;
         overflow:auto;
     }
@@ -938,7 +938,7 @@ body, .navbar {
 .ingredients {
     white-space: pre-line;
     li {
-        border-bottom: 1px solid rgba(red($color-touch), green($color-touch), blue($color-touch), 0.4);
+        border-bottom: 1px solid rgba($color-touch, 0.4);
         padding: 4px 0 2px 0;
         display: inline-block;
         vertical-align: top;
@@ -959,7 +959,7 @@ body, .navbar {
     }
     .bubbles {
         >.particle {
-            background-color: rgba(red($color-touch), green($color-touch), blue($color-touch), 0.4);
+            background-color: rgba($color-touch, 0.4);
         }
     }
     .highlight {

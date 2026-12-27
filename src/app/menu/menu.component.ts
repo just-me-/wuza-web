@@ -1,24 +1,16 @@
-import {Component, ElementRef, inject, OnDestroy, OnInit, ViewChild} from '@angular/core'
-import { Subject } from 'rxjs'
-import {NavigationEnd, Router} from '@angular/router'
-import {takeUntil} from 'rxjs/operators'
+import {Component, inject, signal} from '@angular/core'
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop'
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router'
 import {wuzaIcons} from '../common/icon/icons'
+import { IconComponent } from '../common/icon/icon.component'
 
 @Component({
-  selector: 'wuza-menu',
-  templateUrl: './menu.component.html'
+    selector: 'wuza-menu',
+    templateUrl: './menu.component.html',
+    imports: [RouterLink, RouterLinkActive, IconComponent]
 })
-export class MenuComponent implements OnInit, OnDestroy {
-  @ViewChild('navbarToggler') navbarToggler!: ElementRef
-
-  private unsubscribe$ = new Subject<void>()
-  private router = inject(Router)
-
-  isBurgerNavCollapsed = true
-
-  private get navBarToggleIsVisible() {
-    return this.navbarToggler.nativeElement.getAttribute('aria-expanded') === 'true'
-  }
+export class MenuComponent {
+  readonly isBurgerNavCollapsed = signal(true)
 
   menuEntries: {name: string; path: string; icon: wuzaIcons}[] = [
     { name: 'Home', path: 'home', icon: 'home'},
@@ -30,23 +22,15 @@ export class MenuComponent implements OnInit, OnDestroy {
     { name: 'Impressum', path: 'impressum', icon: 'impressum'},
   ]
 
-  ngOnInit() {
-    // close mobile navigation
-    this.router.events.pipe(takeUntil(this.unsubscribe$)).subscribe((val) => {
-      if (val instanceof NavigationEnd) {
-        this.collapseNav()
+  constructor() {
+    inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.isBurgerNavCollapsed.set(true)
       }
     })
   }
 
-  ngOnDestroy() {
-    this.unsubscribe$.next()
+  toggleMenu() {
+    this.isBurgerNavCollapsed.update(collapsed => !collapsed)
   }
-
-  private collapseNav() {
-    if (this.navBarToggleIsVisible) {
-      this.navbarToggler.nativeElement.click()
-    }
-  }
-
 }

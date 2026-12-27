@@ -1,8 +1,10 @@
 import { Component } from '@angular/core'
+import { RecipeComponent } from '../../recipe/recipe.component'
 
 @Component({
-  selector: 'wuza-gluehwein',
-  templateUrl: './gluehwein.component.html',
+    selector: 'wuza-gluehwein',
+    templateUrl: './gluehwein.component.html',
+    imports: [RecipeComponent]
 })
 export class GluehweinComponent {
   ingredients: string[] = [

@@ -1,8 +1,10 @@
 import { Component } from '@angular/core'
+import { RecipeComponent } from '../../recipe/recipe.component'
 
 @Component({
-  selector: 'wuza-safran-pudding',
-  templateUrl: './safran-pudding.component.html'
+    selector: 'wuza-safran-pudding',
+    templateUrl: './safran-pudding.component.html',
+    imports: [RecipeComponent]
 })
 export class SafranPuddingComponent {
 

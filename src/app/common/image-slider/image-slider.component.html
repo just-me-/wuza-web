@@ -1,7 +1,11 @@
-<div *ngIf="images" class="noselect">
-  <swiper-container wuzaSwiper #swiper [config]="swiperConfig">
-    <swiper-slide navigation="true" pagination="true" lazy="true" *ngFor="let img of images">
-      <img loading="lazy" [src]="img.path" [alt]="img.altText" [title]="img.title">
-    </swiper-slide>
-  </swiper-container>
-</div>
+@if (images) {
+  <div class="noselect">
+    <swiper-container wuzaSwiper #swiper [config]="swiperConfig">
+      @for (img of images; track img) {
+        <swiper-slide navigation="true" pagination="true" lazy="true">
+          <img loading="lazy" [src]="img.path" [alt]="img.altText" [title]="img.title">
+        </swiper-slide>
+      }
+    </swiper-container>
+  </div>
+}
