@@ -1,18 +1,14 @@
-<h1 wuzaBubbles>Rezepte</h1>
-<p>
-  Bist Du auf der Suche nach einer Inspiration oder nach einem spezifischen Rezept von mir?
-  Dann ist das genau der richtige Ort!
-</p>
-
-
-<!-- Filters: Alle, Hauptspeise, Beilage, Dessert, Apéro, ICON SHUFFLE <i class="material-icons md-14">shuffle</i> -->
+<h1>Rezepte</h1>
+<p>Mein digitales Rezeptbuch zum schnellen Nachschlagen in der Küche.</p>
 
 <section class="recipes">
-  <div class="recipe" *ngFor="let entry of entries">
-    <a [routerLink]="entry.link">
-      <img [src]="entry.link | recipeImgSrc" [alt]="entry.name + ' Titelbild'">
-      <span>{{entry.name}}</span>
-    </a>
-  </div>
+  @for (entry of entries; track entry) {
+    <div class="recipe">
+      <a [id]="entry.link" [routerLink]="entry.link">
+        <img loading="lazy" [src]="entry.link | recipeImgSrc" alt="">
+        <span>{{entry.name}}</span>
+      </a>
+    </div>
+  }
 </section>
 

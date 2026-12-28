@@ -1,15 +1,13 @@
-import { Component } from '@angular/core'
-import {ProjectsService} from './projects.service'
+import { Component, inject } from '@angular/core'
+import { RouterLink } from '@angular/router'
+import { NgTemplateOutlet } from '@angular/common'
+import { ProjectsService } from './projects.service'
 
 @Component({
   selector: 'wuza-projects',
-  templateUrl: './projects.component.html'
+  templateUrl: './projects.component.html',
+  imports: [RouterLink, NgTemplateOutlet]
 })
 export class ProjectsComponent {
-
-  get projects() {
-    return this.projectsService.projects
-  }
-  constructor(private projectsService: ProjectsService) { }
-
+  readonly projects = inject(ProjectsService).projects
 }

@@ -1,9 +1,11 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
 
 @Component({
-  selector: 'wuza-taxviewer',
-  templateUrl: './taxviewer.component.html'
+    selector: 'wuza-taxviewer',
+    templateUrl: './taxviewer.component.html',
+    imports: [ImageSliderComponent]
 })
 export class TaxviewerComponent {
   imagesTaxviewer: ImageSliderImage[] = [

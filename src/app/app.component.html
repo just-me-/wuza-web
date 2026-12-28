@@ -1,14 +1,79 @@
-<wuza-menu></wuza-menu>
-
-<div class="main">
-
-  <div class="container">
-    <router-outlet></router-outlet>
-  </div>
-
-  <div class="footer noselect">
-    <div class="right">Letzte Aktualisierung am 22. März 2025</div>
-    <div class="left">Von Marcel Hess</div>
-  </div>
-
-</div>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ink" x1="0%" x2="100%" y1="0%" y2="80%">
+      <stop stop-color="#f05a49" />
+      <stop offset=".47" stop-color="#c13785" />
+      <stop offset="1" stop-color="#5542da" />
+    </linearGradient>
+    <linearGradient id="wash" x2="1" y2="1">
+      <stop stop-color="#ffa16f" />
+      <stop offset=".5" stop-color="#eb79c6" />
+      <stop offset="1" stop-color="#7582ff" />
+    </linearGradient>
+  </defs>
+</svg>
+<a class="skip" href="#inhalt" (click)="$event.preventDefault(); content.focus()">Zum Inhalt</a>
+<header (keydown.escape)="closeMenu(burger)">
+  <a class="word hue" routerLink="/" aria-label="WUZA Startseite">wuza.</a>
+  <button
+    #burger
+    class="burger"
+    (click)="menuOpen = !menuOpen"
+    [attr.aria-expanded]="menuOpen"
+    aria-controls="home-nav"
+    aria-label="Menü"
+  >
+    <svg
+      width="36"
+      height="36"
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      fill="none"
+      stroke="url(#ink)"
+      stroke-width="3"
+      stroke-linecap="round"
+    >
+      <path d="M5 12 Q20 9 35 12" />
+      <path d="M5 20 Q21 22 30 20" />
+      <path d="M5 28 Q20 25 35 28" />
+    </svg>
+  </button>
+  <nav id="home-nav" [class.open]="menuOpen" aria-label="Hauptnavigation">
+    <div>
+      <a
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        routerLink="/projekte"
+        >Projekte</a
+      >
+      <a
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        routerLink="/rezepte"
+        >Rezepte</a
+      >
+      <a
+        routerLinkActive="current"
+        ariaCurrentWhenActive="page"
+        routerLink="/impressum"
+        >Kontakt</a
+      >
+    </div>
+  </nav>
+</header>
+<main #content id="inhalt" tabindex="-1" (focusin)="menuOpen = false" [class.subpage]="page" [class.reading]="page && !overview">
+  @if (back) {
+    <a class="return" [routerLink]="back.url" [fragment]="back.fragment"
+      ><span aria-hidden="true">←</span> {{ back.label }}</a
+    >
+  }
+  <router-outlet></router-outlet>
+</main>
+<footer [inert]="!ready">
+  <a class="signature" routerLink="/" aria-label="WUZA Startseite">wuza.</a>
+  <a href="https://github.com/just-me-" target="_blank" rel="noopener noreferrer" aria-label="GitHub (neuer Tab)">GitHub</a
+  ><a routerLink="/impressum">Impressum</a
+  ><button (click)="toggleMotion()">
+    Animationen {{ paused ? "starten" : "pausieren" }}
+  </button>
+</footer>

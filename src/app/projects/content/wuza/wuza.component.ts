@@ -1,11 +1,12 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { GithubRibbonComponent } from '../../../common/github-ribbon/github-ribbon.component'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
 
 @Component({
-  selector: 'wuza-wuza',
-  templateUrl: './wuza.component.html',
-  styles: [
-  ]
+    selector: 'wuza-wuza',
+    templateUrl: './wuza.component.html',
+    imports: [GithubRibbonComponent, ImageSliderComponent]
 })
 export class WuzaComponent {
 
@@ -14,6 +15,7 @@ export class WuzaComponent {
     {path: '/assets/img/projects/wuza_menu.jpg', title: 'August 17 - eine modernere Menüleiste', altText: 'Wuza Menu'},
     {path: '/assets/img/projects/wuza_color.jpg', title: 'Neue Kategorie, neue Farben', altText: 'Wuza Color'},
     {path: '/assets/img/projects/wuza_fancybackground.jpg', title: 'Februar 20 - neues Design', altText: 'Wuza Background'},
+    {path: '/assets/img/projects/wuza_rebranding_2025.jpg', title: '2025 - mehr Farben im Design', altText: 'Wuza Farbig'},
   ]
   imagesAdmin: ImageSliderImage[] = [
     {path: '/assets/img/projects/wuza_admin_login.jpg', title: 'Login Bereich vom Backend', altText: 'Wuza Admin Login'},

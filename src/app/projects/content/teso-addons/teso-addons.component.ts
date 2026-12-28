@@ -1,11 +1,11 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
 
 @Component({
-  selector: 'wuza-teso-addons',
-  templateUrl: './teso-addons.component.html',
-  styles: [
-  ]
+    selector: 'wuza-teso-addons',
+    templateUrl: './teso-addons.component.html',
+    imports: [ImageSliderComponent]
 })
 export class TesoAddonsComponent {
   imagesRez: ImageSliderImage[] = [

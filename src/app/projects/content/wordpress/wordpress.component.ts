@@ -1,11 +1,11 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
 
 @Component({
-  selector: 'wuza-wordpress',
-  templateUrl: './wordpress.component.html',
-  styles: [
-  ]
+    selector: 'wuza-wordpress',
+    templateUrl: './wordpress.component.html',
+    imports: [ImageSliderComponent]
 })
 export class WordpressComponent {
 

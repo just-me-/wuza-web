@@ -19,12 +19,12 @@ import {SecguardComponent} from './content/secguard/secguard.component'
 import {TaxviewerComponent} from './content/taxviewer/taxviewer.component'
 
 export interface WuzaProjectRoute {
+  title: string
   link?: string
   template?: Type<any> | null
 }
 
 export interface WuzaProject extends WuzaProjectRoute{
-  title: string
   time: string
   content: string
 }
@@ -32,6 +32,7 @@ export interface WuzaProject extends WuzaProjectRoute{
 export const projectRoutes: () => WuzaProjectRoute[] = () => projects
   ?.filter((p) => p.template)
   ?.map((p) => ({
+      title: p.title,
       template: p.template,
       link: p.link
     })) ?? []
@@ -44,10 +45,25 @@ export const projects: WuzaProject[] = [
   },
 
   {
+    title: 'Dozent HF Informatik', time: 'seit Oktober 2025',
+    content: 'Am Zentrum für berufliche Weiterbildung in St. Gallen gebe ich als Dozent mein Wissen und meine Praxiserfahrung an angehende Informatiker:innen HF weiter.'
+  },
+
+  {
+    title: 'Prüfungsexperte Informatik EFZ', time: 'seit Oktober 2025',
+    content: 'Als Prüfungsexperte im Kanton Thurgau begleite und beurteile ich angehende Informatiker:innen bei ihrem Lehrabschluss.'
+  },
+
+  {
     title: 'TaxViewer', time: '2024 bis 2025',
     template: TaxviewerComponent, link: 'taxviewer',
     content: 'CAS «Interaction Design»: Entwicklung eines UX-Frameworks für ' +
       'ECMind – angewendet auf die Neugestaltung des webbasierten TaxViewer.'
+  },
+
+  {
+    title: 'Berufsbildner', time: 'November 2024',
+    content: 'Mit dem Berufsbildnerkurs bei ZLI ICT habe ich meine Kenntnisse in der Ausbildung und Begleitung von Lernenden vertieft.'
   },
 
   {

@@ -1,7 +1,16 @@
-<div *ngIf="images" class="noselect">
-  <swiper-container wuzaSwiper #swiper [config]="swiperConfig">
-    <swiper-slide navigation="true" pagination="true" lazy="true" *ngFor="let img of images">
-      <img loading="lazy" [src]="img.path" [alt]="img.altText" [title]="img.title">
-    </swiper-slide>
-  </swiper-container>
-</div>
+@if (images) {
+  <div class="noselect">
+    <swiper-container wuzaSwiper init="false" [config]="swiperConfig" [paused]="motion.paused || images.length < 2">
+      @for (img of images; track img) {
+        <swiper-slide lazy="true">
+          <figure>
+            <img loading="lazy" [src]="img.path" [alt]="img.altText ?? ''" [attr.title]="img.title">
+            @if (img.title?.trim(); as caption) {
+              <figcaption>{{ caption }}</figcaption>
+            }
+          </figure>
+        </swiper-slide>
+      }
+    </swiper-container>
+  </div>
+}

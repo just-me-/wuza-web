@@ -1,9 +1,11 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
 
 @Component({
-  selector: 'wuza-easymech',
-  templateUrl: './easymech.component.html'
+    selector: 'wuza-easymech',
+    templateUrl: './easymech.component.html',
+    imports: [ImageSliderComponent]
 })
 export class EasymechComponent {
 

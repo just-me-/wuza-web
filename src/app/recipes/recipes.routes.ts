@@ -1,5 +1,7 @@
-import { NgModule } from '@angular/core'
-import { RouterModule, Routes } from '@angular/router'
+import { inject } from '@angular/core'
+import { RecipesService } from './recipes.service'
+import { RecipeImgSrcPipe } from './recipe-img-src.pipe'
+import { Routes } from '@angular/router'
 import { RecipeOverviewComponent } from './recipe-overview/recipe-overview.component'
 import {SuesssauerComponent} from './content/suesssauer/suesssauer.component'
 import {RizCasimirComponent} from './content/riz-casimir/riz-casimir.component'
@@ -49,7 +51,7 @@ import {DaisysChilliComponent} from './content/daisys-chilli/daisys-chilli.compo
 import {BrowniesVeganComponent} from './content/brownies-vegan/brownies-vegan.component'
 
 
-const routes: Routes = [
+const children: Routes = [
   { path: '', component: RecipeOverviewComponent },
   { path: 'suesssauer',  component: SuesssauerComponent },
   { path: 'riz-casimir', component: RizCasimirComponent },
@@ -99,8 +101,10 @@ const routes: Routes = [
   { path: 'brownies-vegan', component: BrowniesVeganComponent }
 ]
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
-})
-export class RecipesRoutingModule { }
+export const routes: Routes = [{ path: '', providers: [RecipesService, RecipeImgSrcPipe], children: children.map(route => ({
+  ...route,
+  title: () => {
+    const recipe = inject(RecipesService).entries.find(entry => entry.link === route.path)
+    return (recipe?.name ?? 'Rezepte') + ' | WUZA'
+  }
+})) }]

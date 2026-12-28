@@ -1,11 +1,12 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
+import { GithubRibbonComponent } from '../../../common/github-ribbon/github-ribbon.component'
+import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
 
 @Component({
-  selector: 'wuza-build-tool',
-  templateUrl: './build-tool.component.html',
-  styles: [
-  ]
+    selector: 'wuza-build-tool',
+    templateUrl: './build-tool.component.html',
+    imports: [GithubRibbonComponent, ImageSliderComponent]
 })
 export class BuildToolComponent {
   imagesSmall: ImageSliderImage[] = [

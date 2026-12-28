@@ -1,27 +1,14 @@
-<div *ngIf="ingredients && title" class="recipe">
-
-  <h1><span wuzaBubbles>{{title}}</span></h1>
-
-  <div class="recipe_wrapper">
+@if (ingredients && title) {
+  <h1>{{title}}</h1>
+  <div class="prep">
+    <section>
       <h2>Zutaten</h2>
-      <div class="row">
-        <div class="col-md-6 no-padding-left">
-          <ul class="ingredients checkable noselect">
-            <li *ngFor="let ingredient of ingredients"
-                (click)="toggleClass($event,'checked')"
-                (touchend)="toggleClass($event,'checked')"
-            >{{ingredient}}</li>
-          </ul>
-        </div>
-        <div class="col-md-6 no-padding-left no-padding-right noselect">
-          <wuza-image-slider [images]="images"></wuza-image-slider>
-        </div>
-      </div>
+      @for (ingredient of ingredients; track $index) {
+        <label><input type="checkbox"><span>{{ingredient}}</span></label>
+      }
+    </section>
+    <wuza-image-slider [images]="images"></wuza-image-slider>
   </div>
-
   <h2>Zubereitung</h2>
-  <ol class="steps noselect">
-    <ng-content></ng-content>
-  </ol>
-
-</div>
+  <ol class="steps" role="list"><ng-content></ng-content></ol>
+}

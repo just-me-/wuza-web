@@ -1,10 +1,8 @@
 import { Component } from '@angular/core'
 
 @Component({
-  selector: 'wuza-sa',
-  templateUrl: './sa.component.html',
-  styles: [
-  ]
+    selector: 'wuza-sa',
+    templateUrl: './sa.component.html'
 })
 export class SaComponent {
 
