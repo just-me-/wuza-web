@@ -3,7 +3,7 @@ import {Component, Input} from '@angular/core'
 @Component({
     selector: 'wuza-github-ribbon',
     templateUrl: './github-ribbon.component.html',
-    styles: []
+    styleUrl: './github-ribbon.component.scss'
 })
 export class GithubRibbonComponent {
 

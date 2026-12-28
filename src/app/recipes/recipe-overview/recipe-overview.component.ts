@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core'
 import {RecipesService} from '../recipes.service'
-import { BubblesDirective } from '../../common/directives/bubbles.directive'
 import { RouterLink } from '@angular/router'
 import { RecipeImgSrcPipe } from '../recipe-img-src.pipe'
 
@@ -8,7 +7,7 @@ import { RecipeImgSrcPipe } from '../recipe-img-src.pipe'
     selector: 'wuza-recipe-overview',
     templateUrl: './recipe-overview.component.html',
     styleUrls: ['./recipe-overview.component.scss'],
-    imports: [BubblesDirective, RouterLink, RecipeImgSrcPipe]
+    imports: [RouterLink, RecipeImgSrcPipe]
 })
 export class RecipeOverviewComponent {
   private readonly recipesService = inject(RecipesService)

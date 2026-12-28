@@ -1,0 +1,37 @@
+:host {
+  float: right;
+  margin: 0 0 12px 18px;
+}
+:host a.repo-link {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 6vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ac3259, #67329b 62%, #3758b0);
+  box-shadow: 0 5px 16px #78307133;
+  transition:
+    scale 0.3s,
+    box-shadow 0.3s;
+  svg {
+    width: 81%;
+    transform: rotate(-45deg);
+  }
+  &:is(:hover, :focus-visible) {
+    scale: 1.08;
+    box-shadow: 0 6px 22px #a7489955;
+    .octo-arm {
+      animation: wave 0.65s ease-in-out;
+    }
+  }
+}
+@keyframes wave {
+  20%,
+  60% {
+    transform: rotate(-23deg);
+  }
+  40%,
+  80% {
+    transform: rotate(9deg);
+  }
+}

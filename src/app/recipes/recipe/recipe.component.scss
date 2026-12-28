@@ -1,75 +1,28 @@
-.row {
-  margin: unset; // TODO remove bs hack...
-}
-
-/* checkable list */
-ul.checkable {
-  list-style: none;
-  padding: 0 1em 0 0;
-  li:hover {
-    cursor: pointer;
-    &:not(.checked):before {
-      box-shadow: 0 0 2px 1px var(--wuza-color-touch);
-    }
-  }
-  li:before {
-    content: "";
-    display: inline-block;
-    width: .9em;
-    height: .9em;
-    margin-right: .2em;
-    border-radius: 50%;
-    border: 2px solid var(--wuza-color-touch);
-  }
-  li.checked:before {
-    background: radial-gradient(circle at center, var(--wuza-color-touch) 0, transparent 80%);
-    padding: .1em;
+.prep {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 2rem;
+  @media (max-width: 700px) {
+    grid-template-columns: 100%;
   }
 }
-/* end checkable list */
-
-/* ordered list */
-:host ::ng-deep ol.steps {
-  counter-reset: li;
-  list-style: none;
-  padding-left: 2.5em;
-
-  li {
-    position: relative;
-    display: block;
-    padding: 5px 10px;
-    margin: 10px 0;
-    background: #ddd;
-  }
-
-  li:before {
-    content: counter(li);
-    counter-increment: li;
-    position: absolute;
-    left: -2.5em;
-    top: 50%;
-    margin-top: -1em;
-    background: var(--wuza-color-touch);
-    height: 2em;
-    width: 2em;
-    line-height: 2em;
-    text-align: center;
-    font-weight: bold;
-  }
-  li:after{
-    position: absolute;
-    content: '';
-    border: .5em solid transparent;
-    left: -1em;
-    top: 50%;
-    margin-top: -.5em;
-    transition: all .3s ease-out;
-
-  }
-  li.arrow:after,
-  li:hover:after {
-    left: -3.25em;
-    border-left-color: var(--wuza-color-touch);
+label {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #a166952f;
+  cursor: pointer;
+  white-space: pre-line;
+}
+input {
+  accent-color: #8643ad;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  &:checked + span {
+    text-decoration: line-through;
+    opacity: 0.7;
   }
 }
-/* end ordered list */

@@ -5,7 +5,7 @@ import {ImpressumComponent} from './impressum/impressum.component'
 
 export const routes: Routes = [
   {
-    path: '', component: HomeComponent
+    path: '', title: 'Marcel Hess – Produktmanagement und Softwareentwicklung | WUZA', component: HomeComponent
   },
   {
     path: 'home',
@@ -13,13 +13,13 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
   {
-    path: 'rezepte',
+    path: 'rezepte', title: 'Rezepte | WUZA',
     loadChildren: () => import('./recipes/recipes.routes').then(m => m.routes)
   },
   {
     path: 'projekte',
     loadChildren: () => import('./projects/projects.routes').then(m => m.routes)
   },
-  { path: 'impressum', component: ImpressumComponent},
-  { path: '**', pathMatch: 'full', component: NotFoundComponent}
+  { path: 'impressum', title: 'Kontakt und Impressum | WUZA', component: ImpressumComponent},
+  { path: '**', title: '404 | WUZA', pathMatch: 'full', component: NotFoundComponent}
 ]

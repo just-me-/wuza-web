@@ -19,12 +19,12 @@ import {SecguardComponent} from './content/secguard/secguard.component'
 import {TaxviewerComponent} from './content/taxviewer/taxviewer.component'
 
 export interface WuzaProjectRoute {
+  title: string
   link?: string
   template?: Type<any> | null
 }
 
 export interface WuzaProject extends WuzaProjectRoute{
-  title: string
   time: string
   content: string
 }
@@ -32,6 +32,7 @@ export interface WuzaProject extends WuzaProjectRoute{
 export const projectRoutes: () => WuzaProjectRoute[] = () => projects
   ?.filter((p) => p.template)
   ?.map((p) => ({
+      title: p.title,
       template: p.template,
       link: p.link
     })) ?? []

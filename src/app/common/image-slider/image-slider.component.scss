@@ -1,20 +1,54 @@
 img {
+  display: block;
   width: 100%;
   height: auto;
 }
-
 :host {
-  --swiper-navigation-color: var(--wuza-color-touch);
-  --swiper-pagination-color: var(--wuza-color-touch);
-  --swiper-pagination-bullet-width: 1em;
-  --swiper-pagination-bullet-height: 1em;
-  --swiper-pagination-bullet-inactive-opacity: .5;
-
-  // tmp quick fix for projects
-  position: relative;
-  z-index: 300;
-
-  ::ng-deep swiper-container {
-    --swiper-theme-color: var(--wuza-color-touch);
+  --swiper-navigation-color: #fff;
+  --swiper-navigation-size: 18px;
+  --swiper-pagination-color: #79389a;
+  --swiper-pagination-bullet-inactive-color: #493854;
+  --swiper-pagination-bullet-inactive-opacity: 0.42;
+  --swiper-pagination-bullet-size: 10px;
+  --swiper-pagination-bullet-horizontal-gap: 7px;
+}
+swiper-container {
+  --swiper-theme-color: #79389a;
+  &::part(button-prev),
+  &::part(button-next) {
+    width: 42px;
+    height: 42px;
+    box-sizing: border-box;
+    margin-top: -21px;
+    padding: 12px;
+    border-radius: 50%;
+    background: linear-gradient(130deg, #a63569, #5c379d 80%);
+    box-shadow: 0 1px 6px #25153555;
+    transition: scale 0.2s;
+  }
+  &::part(button-next):hover,
+  &::part(button-prev):hover {
+    scale: 1.08;
+  }
+  &::part(pagination) {
+    position: static;
+    padding: 4px 0;
+    line-height: 24px;
+    background: var(--paper);
+  }
+  &::part(bullet) {
+    background: var(--ink);
+  }
+  &::part(bullet-active) {
+    background: var(--paint);
+    scale: 1.25;
+  }
+  &::part(button-prev):focus-visible,
+  &::part(button-next):focus-visible,
+  &::part(bullet):focus-visible,
+  &::part(bullet-active):focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px white;
   }
 }

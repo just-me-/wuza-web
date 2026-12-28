@@ -1,0 +1,289 @@
+html:has(wuza-root) {
+  background: none;
+}
+body:has(wuza-root) {
+  max-width: none;
+}
+wuza-root {
+  min-height: 100vh;
+  box-sizing: border-box;
+  --link: light-dark(#79389a, #f0afe0);
+  &:has(.subpage)::before {
+    position: absolute;
+    bottom: auto;
+    height: min(1100px, 100%);
+    mask-image:
+      radial-gradient(ellipse 45% 50% at 100% 18%, #000, transparent),
+      radial-gradient(ellipse 35% 48% at 0 50%, #000, transparent);
+  }
+  .subpage {
+    padding: clamp(20px, 4vw, 54px) 0;
+    font-size: clamp(16px, 1.65vw, 18px);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    h1,
+    h2,
+    h3,
+    h4 {
+      font: normal clamp(28px, 3.7vw, 40px)/1.14 Georgia;
+      letter-spacing: -0.035em;
+      margin: 1em 0 0.45em;
+      -webkit-text-fill-color: currentColor;
+    }
+    h1 {
+      color: transparent;
+      background: var(--type);
+      background-clip: text;
+      width: fit-content;
+    }
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      margin: 0 0 0.5em;
+      letter-spacing: -0.055em;
+    }
+    h3,
+    h4 {
+      font-size: clamp(23px, 3vw, 29px);
+    }
+    p {
+      margin: 0 0 1em;
+      max-width: 72ch;
+    }
+    a {
+      color: var(--link);
+      animation: none;
+      text-underline-offset: 0.2em;
+    }
+    &.reading a:not(.repo-link),
+    .return {
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+      text-decoration-thickness: 1px;
+      background-image: var(--paint);
+      background-size: 0 2px;
+      background-position: left bottom;
+      background-repeat: no-repeat;
+      transition:
+        background-size 0.28s,
+        color 0.25s,
+        text-decoration-color 0.2s;
+      &:is(:hover, :focus-visible, :active) {
+        color: var(--ink);
+        background-size: 100% 2px;
+        text-decoration-color: transparent;
+      }
+      &:focus-visible {
+        outline: 3px solid var(--link);
+        outline-offset: 1px;
+        border-radius: 4px;
+      }
+    }
+    p a {
+      display: inline;
+      &::after {
+        display: none;
+      }
+    }
+    .return {
+      display: inline-block;
+      margin-bottom: 22px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 9px 0;
+    }
+    &.reading {
+      max-width: 820px;
+      margin-inline: auto;
+      display: flow-root;
+    }
+    .blockquote {
+      background: linear-gradient(115deg, #cb669210, #8467c411);
+      padding: clamp(16px, 4vw, 34px);
+      border-radius: 24px;
+      border: none;
+      font-size: inherit;
+      text-align: start;
+      margin: 2rem auto;
+      > :first-child {
+        margin-top: 0;
+      }
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+    .wuza-slide-into {
+      opacity: 1;
+      transform: none;
+    }
+    wuza-image-slider {
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    iframe,
+    object,
+    video,
+    img {
+      max-width: 100%;
+      border-radius: 16px;
+    }
+    .steps {
+      padding-left: 1.6em;
+      li {
+        margin-bottom: 0.85em;
+        padding-left: 0.4em;
+      }
+      li::marker {
+        color: var(--link);
+        font-weight: bold;
+      }
+    }
+    @media (forced-colors: active) {
+      h1 {
+        color: CanvasText;
+      }
+    }
+  }
+}
+wuza-root .journey {
+  --axis: 185px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 var(--axis);
+    width: 2px;
+    background: linear-gradient(#e06558, #af42a2, #6c58cc, #3884c6, #ce448d);
+    opacity: 0.65;
+  }
+  li {
+    display: grid;
+    grid-template-columns: var(--axis) minmax(0, 1fr);
+    position: relative;
+    scroll-margin-top: 30px;
+    padding: 8px 0;
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--axis) - 7px);
+      top: 41px;
+      width: 16px;
+      height: 16px;
+      border-radius: 65% 35% 55% 45%;
+      background: var(--paint);
+      box-shadow: 0 0 0 5px var(--paper);
+      transition: rotate 0.4s;
+    }
+    &:has(a:is(:hover, :focus-visible))::before {
+      rotate: 90deg;
+    }
+  }
+  .period {
+    padding: 28px 26px 0 0;
+    font-size: 15px;
+    text-align: right;
+    font-weight: 600;
+  }
+  .teaser {
+    display: block;
+    margin-left: 30px;
+    padding: 22px 48px 24px 26px;
+    position: relative;
+    isolation: isolate;
+    color: var(--ink);
+    h2 {
+      margin: 0 0 9px;
+      transition: color 0.25s;
+      font-size: clamp(26px, 3vw, 34px);
+    }
+    p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+  }
+  a.teaser {
+    background: var(--paper);
+    border-radius: 26px 16px;
+    box-shadow:
+      inset 0 0 0 1px #ad71a647,
+      0 6px 30px #5823780c;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: url("../assets/img/bg.jpg") right 30% / cover;
+      mask-image: linear-gradient(110deg, #0002, transparent 45%, #000);
+      opacity: 0.22;
+      border-radius: inherit;
+      transition: opacity 0.35s;
+    }
+    .arrow {
+      position: absolute;
+      right: 22px;
+      top: 17px;
+      color: var(--link);
+      font-size: 26px;
+      transition: translate 0.3s;
+    }
+    &:is(:hover, :focus-visible) {
+      text-decoration: none;
+      h2 {
+        color: var(--link);
+      }
+      &::before {
+        opacity: 0.34;
+      }
+      .arrow {
+        translate: 3px -3px;
+      }
+    }
+  }
+  li:nth-child(3n + 2) a::before {
+    background-position: center 65%;
+  }
+  li:nth-child(3n) a::before {
+    background-position: center 10%;
+  }
+  @media (max-width: 720px) {
+    --axis: 8px;
+    li {
+      display: block;
+      padding-left: 32px;
+      &::before {
+        top: 12px;
+      }
+    }
+    .period {
+      display: block;
+      text-align: left;
+      padding: 0 0 10px;
+      font-size: 14px;
+    }
+    .period:empty {
+      display: none;
+    }
+    .teaser {
+      padding: 17px 15px;
+      margin: 0;
+      h2 {
+        padding-right: 20px;
+      }
+      p {
+        font-size: 15px;
+      }
+    }
+    a.teaser .arrow {
+      right: 12px;
+      top: 12px;
+      font-size: 22px;
+    }
+  }
+}

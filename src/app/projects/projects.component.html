@@ -1,37 +1,22 @@
-<div class="relative">
-
-  <wuza-github-ribbon link="https://github.com/just-me-"></wuza-github-ribbon>
-
-  <h1 wuzaBubbles>Projekte</h1>
-  <p>
-    In diesem Bereich ist ein Auszug meiner Projekte gelistet.
-    Für genauere Details zu den jeweiligen Projekten, kann via die jeweilige Verlinkung der Überschrift das Projekt geöffnet werden.
-    Die meisten Projekte sind auf <a href="https://github.com/just-me-" target=_blank>GitHub</a> einzusehen.
-  </p>
-
-  <!-- all projects -->
-  <ul class="timeline noselect">
-    @for (project of projects; track project; let i = $index) {
-      <li>
-        <div [ngClass]="{'direction-l': 0 === i % 2, 'direction-r': 0 !== i % 2}">
-          <div class="flag-wrapper">
-            <span class="flag">
-              @if (project.link) {
-                <a class="colorful" [routerLink]="project.link">{{project.title}}</a>
-              } @else {
-                {{project.title}}
-              }
-            </span>
-            @if (project.time) {
-              <span class="time-wrapper"><span class="time">{{project.time}}</span></span>
-            }
-          </div>
-          @if (project.content) {
-            <div class="desc" wuzaSlideInto>{{project.content}}</div>
-          }
-        </div>
-      </li>
-    }
-  </ul>
-
-</div>
+<h1>Projekte</h1>
+<ol class="journey">
+  @for (project of projects; track project.title) {
+    <li [attr.id]="project.link || null">
+      <span class="period">{{ project.time }}</span>
+      <ng-template #teaser>
+        <h2>{{ project.title }}</h2>
+        @if (project.content) {
+          <p>{{ project.content }}</p>
+        }
+      </ng-template>
+      @if (project.link) {
+        <a class="teaser" [routerLink]="project.link">
+          <ng-container [ngTemplateOutlet]="teaser" />
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      } @else {
+        <div class="teaser"><ng-container [ngTemplateOutlet]="teaser" /></div>
+      }
+    </li>
+  }
+</ol>

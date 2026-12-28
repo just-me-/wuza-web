@@ -22,4 +22,28 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('wuza-web')
   })
 
+  function setup() {
+    const fixture = TestBed.createComponent(AppComponent)
+    fixture.detectChanges()
+    const root: HTMLElement = fixture.nativeElement
+    return { fixture, root }
+  }
+
+  it('closes navigation on Escape', () => {
+    const { fixture, root } = setup()
+    const burger = root.querySelector<HTMLButtonElement>('.burger')!
+    burger.click()
+    fixture.detectChanges()
+    expect(burger.getAttribute('aria-expanded')).toBe('true')
+    root.querySelector('nav a')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    fixture.detectChanges()
+    expect(burger.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('links to the masked contact information without a mailto link', () => {
+    const { root } = setup()
+    expect(root.querySelector('a[href^="mailto:"]')).toBeNull()
+    expect(root.querySelector('nav a[href="/impressum"]')).toBeTruthy()
+  })
+
 })

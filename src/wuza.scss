@@ -11,6 +11,8 @@ $color-touch:           #fa8072; // used for recipes... yet
 /* end varis*/
 
 @use './styles/import';
+@use './styles/home';
+@use './styles/pages';
 
 body {
   --wuza-color-touch: #{$color-touch};
@@ -757,58 +759,6 @@ body, .navbar {
 	}
 }
 /* end timeline */
-
-/* github */
-.github-corner > svg {
-	border: 0;
-	position: absolute;
-	top: 0px;
-	right: 0px;
-	width: 80px;
-	height: 80px;
-	border-top-right-radius: 5px;
-  transform: translate(2.5em, -.5em);
-}
-@media (max-width: 768px) {
-	.container > div.relative {
-		position: static;
-	}
-}
-.github-corner:hover .octo-arm {
-  animation: octocat-wave 560ms ease-in-out;
-}
-
-@keyframes octocat-wave {
-  0% {
-    transform: rotate(0deg);
-  }
-  20% {
-    transform: rotate(-25deg);
-  }
-  40% {
-    transform: rotate(10deg);
-  }
-  60% {
-   transform: rotate(-25deg);
-  }
-  80% {
-    transform: rotate(10deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-@media (max-width: 500px) {
-    .github-corner:hover .octo-arm {
-        animation: none;
-    }
-
-    .github-corner .octo-arm {
-        animation: octocat-wave 560ms ease-in-out;
-    }
-}
-/* end github */
 
 /* projects */
     // build tool

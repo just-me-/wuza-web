@@ -1,21 +1,13 @@
 import { Component, inject } from '@angular/core'
-import {ProjectsService} from './projects.service'
-import { GithubRibbonComponent } from '../common/github-ribbon/github-ribbon.component'
-import { BubblesDirective } from '../common/directives/bubbles.directive'
-import { NgClass } from '@angular/common'
 import { RouterLink } from '@angular/router'
-import { SlideIntoDirective } from '../common/directives/slide-into.directive'
+import { NgTemplateOutlet } from '@angular/common'
+import { ProjectsService } from './projects.service'
 
 @Component({
-    selector: 'wuza-projects',
-    templateUrl: './projects.component.html',
-    imports: [GithubRibbonComponent, BubblesDirective, NgClass, RouterLink, SlideIntoDirective]
+  selector: 'wuza-projects',
+  templateUrl: './projects.component.html',
+  imports: [RouterLink, NgTemplateOutlet]
 })
 export class ProjectsComponent {
-  private readonly projectsService = inject(ProjectsService)
-
-  get projects() {
-    return this.projectsService.projects
-  }
-
+  readonly projects = inject(ProjectsService).projects
 }
