@@ -191,7 +191,6 @@ wuza-root {
   main:focus {
     outline: none;
   }
-  main:focus-visible h1,
   :is(a, button, input, video):focus-visible {
     scroll-margin-block: 24px;
     outline: 3px solid light-dark(#5535ba, #ffbb85);
