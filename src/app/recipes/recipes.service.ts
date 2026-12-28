@@ -28,7 +28,7 @@ export class RecipesService {
     { name: 'Kuchen', link: 'kuchen', imageCount: 3},
     { name: 'Lasagne', link: 'lasagne', imageCount: 4},
     { name: 'Lebkuchen', link: 'lebkuchen', imageCount: 5},
-    { name: 'Mojito', link: 'mojito', imageCount: 7},
+    { name: 'Mojito', link: 'mojito', imageCount: 6},
     { name: 'Nidelwähe', link: 'nidelwaehe', imageCount: 1},
     { name: 'Poulet aus dem Ofen', link: 'ofen-poulet', imageCount: 1},
     { name: 'Schweizer Omelette', link: 'omlette', imageCount: 4},

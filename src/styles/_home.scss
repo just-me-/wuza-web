@@ -98,21 +98,25 @@ wuza-root {
   --ink: light-dark(#321e37, #fff3ed);
   --copy: light-dark(#45384a, #ded9e4);
   --secondary: light-dark(#66566c, #c6bcd1);
+  --spectrum-coral: light-dark(#ac302d, #ff997d);
+  --spectrum-rose: light-dark(#94266e, #ff97c9);
+  --spectrum-violet: light-dark(#6437bf, #c8a7ff);
+  --spectrum-blue: light-dark(#244ea6, #97caff);
   --spectrum: linear-gradient(
     90deg,
-    light-dark(#ac302d, #ff997d),
-    light-dark(#94266e, #ff97c9),
-    light-dark(#6437bf, #c8a7ff),
-    light-dark(#244ea6, #97caff)
+    var(--spectrum-coral),
+    var(--spectrum-rose),
+    var(--spectrum-violet),
+    var(--spectrum-blue)
   );
   --paper: light-dark(#fffbf6, #21182c);
   --paint: linear-gradient(112deg, #ff7854, #d63b92, #8755ed, #4388d7, #ee5a8d);
   --type: linear-gradient(
     107deg,
-    light-dark(#ac302d, #ff997d),
-    light-dark(#94266e, #ff97c9),
-    light-dark(#6437bf, #c8a7ff),
-    light-dark(#244ea6, #97caff),
+    var(--spectrum-coral),
+    var(--spectrum-rose),
+    var(--spectrum-violet),
+    var(--spectrum-blue),
     light-dark(#a92a61, #ff97c9),
     light-dark(#ad341f, #ffa381)
   );

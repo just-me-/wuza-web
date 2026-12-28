@@ -61,17 +61,27 @@
           aria-controls="secguard-body"
         >
           <svg viewBox="0 0 80 80" aria-hidden="true">
-            <g fill="none" stroke="url(#ink)" stroke-width="3">
+            <defs>
+              <linearGradient id="secguard-ink">
+                <stop offset="0" stop-color="var(--spectrum-coral)" />
+                <stop offset="1" stop-color="var(--spectrum-rose)" />
+              </linearGradient>
+              <linearGradient id="secguard-wash">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--spectrum-coral) 62%, var(--paper))" />
+                <stop offset="1" stop-color="color-mix(in srgb, var(--spectrum-rose) 62%, var(--paper))" />
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#secguard-ink)" stroke-width="3">
               <circle cx="40" cy="40" r="32" />
               <circle cx="40" cy="40" r="21" />
               <circle cx="40" cy="40" r="10" />
             </g>
             <path
               class="sweep"
-              fill="url(#wash)"
+              fill="url(#secguard-wash)"
               d="M40 40L40 8A32 32 0 0 1 70 51Z"
             />
-            <circle class="ping" cx="55" cy="27" r="5" fill="url(#ink)" />
+            <circle class="ping" cx="55" cy="27" r="5" fill="url(#secguard-ink)" />
           </svg>
           <span
             ><strong>SecGuard</strong>
@@ -105,6 +115,16 @@
           aria-controls="taxviewer-body"
         >
           <svg viewBox="0 0 80 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="taxviewer-ink">
+                <stop offset="0" stop-color="var(--spectrum-rose)" />
+                <stop offset="1" stop-color="var(--spectrum-violet)" />
+              </linearGradient>
+              <linearGradient id="taxviewer-wash">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--spectrum-rose) 62%, var(--paper))" />
+                <stop offset="1" stop-color="color-mix(in srgb, var(--spectrum-violet) 62%, var(--paper))" />
+              </linearGradient>
+            </defs>
             <g transform="rotate(-13 40 40)">
               <rect
                 class="sheet"
@@ -113,7 +133,7 @@
                 width="45"
                 height="48"
                 rx="6"
-                fill="url(#ink)"
+                fill="url(#taxviewer-ink)"
               />
               <rect
                 opacity=".65"
@@ -122,20 +142,20 @@
                 width="45"
                 height="48"
                 rx="6"
-                fill="url(#wash)"
+                fill="url(#taxviewer-wash)"
               />
               <rect
-                stroke="url(#ink)"
+                stroke="url(#taxviewer-ink)"
                 x="27"
                 y="8"
                 width="45"
                 height="48"
                 rx="6"
-                fill="url(#wash)"
+                fill="url(#taxviewer-wash)"
               />
               <path
                 d="M35 21H63M35 30H57M35 39H49"
-                stroke="#462486"
+                stroke="var(--paper)"
                 stroke-width="4"
               />
             </g>
@@ -172,10 +192,20 @@
           aria-controls="mindsteps-body"
         >
           <svg viewBox="0 0 80 80" aria-hidden="true">
-            <path fill="url(#ink)" d="M5 70V50H27V31H49V12H72V70Z" />
-            <path fill="url(#wash)" d="M5 70V50H27V31H49V70Z" />
-            <path opacity=".65" fill="url(#ink)" d="M5 70V50H27V70Z" />
-            <circle class="step" cx="16" cy="41" r="8" fill="url(#ink)" />
+            <defs>
+              <linearGradient id="mindsteps-ink">
+                <stop offset="0" stop-color="var(--spectrum-violet)" />
+                <stop offset="1" stop-color="var(--spectrum-blue)" />
+              </linearGradient>
+              <linearGradient id="mindsteps-wash">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--spectrum-violet) 62%, var(--paper))" />
+                <stop offset="1" stop-color="color-mix(in srgb, var(--spectrum-blue) 62%, var(--paper))" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#mindsteps-ink)" d="M5 70V50H27V31H49V12H72V70Z" />
+            <path fill="url(#mindsteps-wash)" d="M5 70V50H27V31H49V70Z" />
+            <path opacity=".65" fill="url(#mindsteps-ink)" d="M5 70V50H27V70Z" />
+            <circle class="step" cx="16" cy="41" r="8" fill="url(#mindsteps-ink)" />
           </svg>
           <span
             ><strong>Mindsteps</strong>
