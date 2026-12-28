@@ -1,5 +1,4 @@
 import { Component } from '@angular/core'
-import { SlideIntoDirective } from '../../../common/directives/slide-into.directive'
 
 @Component({
     selector: 'wuza-sbb',
@@ -12,8 +11,7 @@ import { SlideIntoDirective } from '../../../common/directives/slide-into.direct
       margin-right: auto;
       display: block;
     }`
-    ],
-    imports: [SlideIntoDirective]
+    ]
 })
 export class SbbComponent {
 

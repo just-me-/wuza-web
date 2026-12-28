@@ -1,6 +1,6 @@
-import {AfterViewInit, CUSTOM_ELEMENTS_SCHEMA, Component, ElementRef, Input, ViewChild} from '@angular/core'
+import {CUSTOM_ELEMENTS_SCHEMA, Component, inject, Input} from '@angular/core'
 import {ImageSliderImage} from './image-slider-image'
-import {SwiperContainer} from 'swiper/element'
+import { MotionPreference } from '../../motion-preference'
 import {SwiperOptions} from 'swiper/types'
 import { SwiperDirective } from './swiper.directive'
 import { register } from 'swiper/element/bundle'
@@ -14,8 +14,9 @@ register()
     styleUrls: ['./image-slider.component.scss'],
     imports: [SwiperDirective]
 })
-export class ImageSliderComponent implements AfterViewInit {
-  @ViewChild('swiper') swiper!: ElementRef<SwiperContainer>
+export class ImageSliderComponent {
+
+  readonly motion = inject(MotionPreference)
 
   @Input() images?: ImageSliderImage[]
 
@@ -23,20 +24,18 @@ export class ImageSliderComponent implements AfterViewInit {
     initialSlide: 0,
     speed: 500,
     autoplay: {
-      disableOnInteraction: false,
-      delay: 3500
+      delay: 3500,
+      disableOnInteraction: false
     },
     pagination: {
       type: 'bullets',
       clickable: true
     },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev'
+    navigation: true,
+    a11y: {
+      prevSlideMessage: 'Vorheriges Bild',
+      nextSlideMessage: 'Nächstes Bild',
+      paginationBulletMessage: 'Bild {{index}} anzeigen'
     }
-  }
-
-  ngAfterViewInit() {
-    this.swiper.nativeElement.swiper.activeIndex = 0
   }
 }

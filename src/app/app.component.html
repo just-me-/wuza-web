@@ -63,13 +63,14 @@
 <main [class.subpage]="page" [class.reading]="page && !overview">
   @if (back) {
     <a class="return" [routerLink]="back.url" [fragment]="back.fragment"
-      >← {{ back.label }}</a
+      ><span aria-hidden="true">←</span> {{ back.label }}</a
     >
   }
   <router-outlet></router-outlet>
 </main>
 <footer>
-  <a href="https://github.com/just-me-">GitHub</a
+  <a class="signature" routerLink="/" aria-label="WUZA Startseite">wuza.</a>
+  <a href="https://github.com/just-me-" target="_blank" rel="noopener noreferrer" aria-label="GitHub (neuer Tab)">GitHub</a
   ><a routerLink="/impressum">Impressum</a
   ><button (click)="toggleMotion()" [attr.aria-pressed]="paused">
     Animationen {{ paused ? "starten" : "pausieren" }}

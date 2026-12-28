@@ -1,9 +1,9 @@
 @if (images) {
   <div class="noselect">
-    <swiper-container wuzaSwiper #swiper [config]="swiperConfig">
+    <swiper-container wuzaSwiper init="false" [config]="swiperConfig" [paused]="motion.paused || images.length < 2">
       @for (img of images; track img) {
-        <swiper-slide navigation="true" pagination="true" lazy="true">
-          <img loading="lazy" [src]="img.path" [alt]="img.altText" [title]="img.title">
+        <swiper-slide lazy="true">
+          <img loading="lazy" [src]="img.path" [alt]="img.altText" [attr.title]="img.title">
         </swiper-slide>
       }
     </swiper-container>

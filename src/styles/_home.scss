@@ -54,7 +54,7 @@
   animation: none;
 }
 ::view-transition-new(root) {
-  animation: watercolor-in 380ms ease-out;
+  animation: watercolor-in 265ms ease-out;
 }
 @keyframes watercolor-in {
   from {
@@ -93,6 +93,15 @@ wuza-root {
   container-type: inline-size;
   color-scheme: light dark;
   --ink: light-dark(#321e37, #fff3ed);
+  --copy: light-dark(#45384a, #ded9e4);
+  --secondary: light-dark(#66566c, #c6bcd1);
+  --spectrum: linear-gradient(
+    90deg,
+    light-dark(#ac302d, #ff997d),
+    light-dark(#94266e, #ff97c9),
+    light-dark(#6437bf, #c8a7ff),
+    light-dark(#244ea6, #97caff)
+  );
   --paper: light-dark(#fffbf6, #21182c);
   --paint: linear-gradient(112deg, #ff7854, #d63b92, #8755ed, #4388d7, #ee5a8d);
   --type: linear-gradient(
@@ -131,6 +140,14 @@ wuza-root {
       radial-gradient(ellipse 45% 48% at 0 33%, #000, transparent),
       radial-gradient(ellipse 54% 60% at 95% 58%, #000, transparent);
     filter: blur(13px);
+    // Fade the artwork itself before the desktop footer, behind the content.
+    @container (width > 650px) {
+      mask-image:
+        linear-gradient(to top, transparent 96px, #000 380px),
+        radial-gradient(ellipse 45% 48% at 0 33%, #000, transparent),
+        radial-gradient(ellipse 54% 60% at 95% 58%, #000, transparent);
+      mask-composite: intersect, add;
+    }
   }
   h1,
   h2,
@@ -165,14 +182,40 @@ wuza-root {
     gap: 26px;
   }
   header {
-    padding: 26px 0;
+    padding: 17px 0;
   }
   footer {
-    border-top: 1px solid #98829660;
+    position: relative;
+    isolation: isolate;
+    color: var(--secondary);
+    justify-content: flex-start;
+    @container (max-width: 650px) {
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -24px -10vw 0;
+        background: url("../assets/img/bg.jpg") center 47% / cover;
+        mask-image: linear-gradient(transparent, #000);
+        opacity: 0.15;
+        pointer-events: none;
+      }
+    }
+    .signature {
+      margin-right: auto;
+      font: italic bold 30px Georgia;
+      letter-spacing: -2px;
+      color: var(--link);
+    }
+    a:not(.signature),
+    button {
+      font-weight: 500;
+    }
+
     flex-wrap: wrap;
     font-size: 14px;
     padding: 22px 0;
-    margin-top: 35px;
+    margin-top: 24px;
   }
   .burger {
     display: none;
@@ -183,7 +226,6 @@ wuza-root {
   }
   .hue,
   nav a,
-  footer a,
   .all,
   article a,
   .project strong,
@@ -197,9 +239,11 @@ wuza-root {
   }
   .hue {
     padding-right: 0.08em;
-    animation: wshift 9s ease-in-out infinite alternate;
+    animation: wshift 15s ease-in-out infinite alternate;
   }
-  nav a, footer a, wuza-home a:not(.kitchen),
+  nav a,
+  footer a:not(.signature),
+  wuza-home a:not(.kitchen),
   footer button {
     position: relative;
     display: inline-flex;
@@ -220,7 +264,7 @@ wuza-root {
       transition: transform 0.35s ease;
     }
     &:is(:hover, :focus-visible, .current) {
-      background-position: 100% center;
+      background-position: var(--slice, 100%) center;
       &::after {
         transform: scaleX(1) rotate(-2deg);
       }
@@ -228,13 +272,28 @@ wuza-root {
   }
   nav a {
     font-size: 17px;
+    --slice: 0%;
+    &:nth-child(2) {
+      --slice: 50%;
+    }
+    &:nth-child(3) {
+      --slice: 100%;
+    }
+    &,
+    &::after {
+      background-image: var(--spectrum);
+      background-size: 300% 100%;
+      background-position: var(--slice) center;
+    }
   }
-  wuza-home { display:block; }
+  wuza-home {
+    display: block;
+  }
   .hero {
     display: grid;
     grid-template-columns: 53% 47%;
     align-items: center;
-    padding: 4cqw 0 7cqw;
+    padding: 2.5cqw 0 5cqw;
   }
   .art {
     position: relative;
@@ -276,6 +335,7 @@ wuza-root {
     letter-spacing: -0.066em;
   }
   wuza-home p {
+    color: var(--copy);
     font-size: clamp(15px, 1.85cqw, 19px);
     max-width: 39ch;
     margin: 20px 0;
@@ -538,7 +598,11 @@ wuza-root {
       font-size: 23px;
     }
     footer {
-      gap: 10px;
+      gap: 0 18px;
+      button {
+        width: 100%;
+        justify-content: center;
+      }
     }
   }
 }

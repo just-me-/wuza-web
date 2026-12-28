@@ -1,0 +1,44 @@
+// Screenshot and gallery sizes for the original project write-ups.
+.left { float: left; }
+.right { float: right; }
+.small-margin-right { margin-right: 20px; }
+.small-margin-bottom { margin-bottom: 20px; }
+.small-margin-left { margin-left: 20px; }
+
+@mixin center-below($width) {
+  @media (max-width: $width) {
+    float: none;
+    margin-inline: auto;
+  }
+}
+
+#main_project_build_tool {
+  #small_screens {
+    max-width: 250px;
+    @include center-below(500px);
+  }
+  #middle_screens { max-width: 450px; }
+}
+
+#main_project_ipa #register_screen { max-width: 340px; }
+
+#main_project_wuza {
+  #easteregg, #wuza_slider, #admin_slider, #color_slider {
+    max-width: 340px;
+    @include center-below(700px);
+  }
+}
+
+#main_project_wordpress #website_slider {
+  max-width: 440px;
+  @include center-below(770px);
+}
+
+#rez_slider, #raid_slider, #heal_slider {
+  max-width: 400px;
+  @include center-below(700px);
+}
+
+@media (width > 700px) {
+  #heal_slider { max-width: 310px; }
+}

@@ -18,7 +18,9 @@
   aspect-ratio: 4/3;
   overflow: hidden;
   border-radius: 24px 16px;
-  transition: border-radius 0.42s;
+  transition:
+    border-radius 0.42s,
+    box-shadow 0.35s;
   background: #241c29;
   img,
   &::before {
@@ -37,13 +39,13 @@
   &::before {
     content: "";
     z-index: -1;
-    background: linear-gradient(transparent, #20152377 40%, #180f20e8);
+    background: linear-gradient(transparent, #391b397d 40%, #24122eef);
     transition: translate 0.38s;
   }
   span {
     padding: 26px 16px 16px;
     font: normal clamp(19px, 2vw, 24px)/1.15 Georgia;
-    color: white;
+    color: #fff6eb;
     text-shadow: 0 1px 5px #160d20;
     transition:
       opacity 0.3s,
@@ -51,6 +53,9 @@
   }
   &:is(:hover, :active, :focus-visible) {
     border-radius: 16px 36px;
+    box-shadow:
+      0 0 0 1px #c483b688,
+      0 5px 18px #994eaa40;
     img {
       filter: none;
     }

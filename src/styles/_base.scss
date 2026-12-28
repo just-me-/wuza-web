@@ -1,0 +1,35 @@
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+div {
+  max-width: 100%;
+}
+
+video, img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+ol, ul {
+  margin: 0 0 1rem;
+
+  ol, ul {
+    margin-bottom: 0;
+  }
+}
+
+.highlight {
+  font-weight: bold;
+}
+
+.noselect {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

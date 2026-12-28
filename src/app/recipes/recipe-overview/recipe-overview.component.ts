@@ -10,15 +10,5 @@ import { RecipeImgSrcPipe } from '../recipe-img-src.pipe'
     imports: [RouterLink, RecipeImgSrcPipe]
 })
 export class RecipeOverviewComponent {
-  private readonly recipesService = inject(RecipesService)
-
-  entries: any[] = []
-
-  constructor() {
-    this.entries = this.shuffle(this.recipesService.entries)
-  }
-
-  private shuffle(array: any[]): any[] {
-    return [...array].sort(() => Math.random() - 0.5)
-  }
+  readonly entries = [...inject(RecipesService).entries].sort(() => Math.random() - 0.5)
 }

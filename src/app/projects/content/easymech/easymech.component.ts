@@ -1,12 +1,11 @@
 import { Component } from '@angular/core'
 import {ImageSliderImage} from '../../../common/image-slider/image-slider-image'
 import { ImageSliderComponent } from '../../../common/image-slider/image-slider.component'
-import { SlideIntoDirective } from '../../../common/directives/slide-into.directive'
 
 @Component({
     selector: 'wuza-easymech',
     templateUrl: './easymech.component.html',
-    imports: [ImageSliderComponent, SlideIntoDirective]
+    imports: [ImageSliderComponent]
 })
 export class EasymechComponent {
 

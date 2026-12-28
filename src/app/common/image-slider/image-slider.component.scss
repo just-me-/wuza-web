@@ -36,6 +36,12 @@ swiper-container {
     line-height: 24px;
     background: var(--paper);
   }
+  &::part(bullet), &::part(bullet-active) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    vertical-align: middle;
+  }
   &::part(bullet) {
     background: var(--ink);
   }
