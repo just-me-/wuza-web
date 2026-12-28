@@ -7,7 +7,7 @@
 <section class="recipes">
   @for (entry of entries; track entry) {
     <div class="recipe">
-      <a [routerLink]="entry.link">
+      <a [id]="entry.link" [routerLink]="entry.link">
         <img loading="lazy" [src]="entry.link | recipeImgSrc" alt="">
         <span>{{entry.name}}</span>
       </a>

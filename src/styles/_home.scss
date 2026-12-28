@@ -79,6 +79,9 @@
   > div {
     min-height: 0;
     overflow: hidden;
+    &:focus-within {
+      overflow: visible;
+    }
   }
   &.open {
     grid-template-rows: 1fr;
@@ -168,7 +171,25 @@ wuza-root {
     padding: 0;
     text-decoration: none;
   }
-  :is(a, button):focus-visible {
+  a.skip {
+    position: absolute;
+    z-index: 10;
+    top: 12px;
+    left: 12px;
+    padding: 10px 16px;
+    background: var(--paper);
+    color: var(--ink);
+    &:not(:focus) {
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+  }
+  main:focus {
+    outline: none;
+  }
+  main:focus-visible h1,
+  :is(a, button, input, video):focus-visible {
+    scroll-margin-block: 24px;
     outline: 3px solid light-dark(#5535ba, #ffbb85);
     outline-offset: 4px;
     border-radius: 10px;

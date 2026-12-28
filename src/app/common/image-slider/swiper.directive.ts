@@ -2,7 +2,13 @@ import { AfterViewInit, Directive, ElementRef, Input, OnChanges, inject } from '
 import {SwiperContainer} from 'swiper/element'
 import {SwiperOptions} from 'swiper/types'
 
-@Directive({ selector: '[wuzaSwiper]' })
+@Directive({
+  selector: '[wuzaSwiper]',
+  host: {
+    '(focusin)': 'updatePlayback()',
+    '(focusout)': 'updatePlayback()'
+  }
+})
 export class SwiperDirective implements AfterViewInit, OnChanges {
   private readonly el = inject<ElementRef<SwiperContainer>>(ElementRef)
 
@@ -11,9 +17,13 @@ export class SwiperDirective implements AfterViewInit, OnChanges {
   @Input() paused = false
 
   ngOnChanges(): void {
+    this.updatePlayback()
+  }
+
+  updatePlayback(): void {
     const swiper = this.el.nativeElement.swiper
     if (!swiper || swiper.destroyed) return
-    if (this.paused) swiper.autoplay.stop()
+    if (this.paused || this.el.nativeElement.matches(':focus-within')) swiper.autoplay.stop()
     else swiper.autoplay.start()
   }
 

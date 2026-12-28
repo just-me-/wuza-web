@@ -23,6 +23,7 @@ describe('Recipe navigation', () => {
     const harness = await RouterTestingHarness.create()
     for (const entry of new RecipesService().entries) {
       await harness.navigateByUrl('/rezepte/' + entry.link)
+      expect(document.title).toBe(entry.name + ' | WUZA')
       const page = harness.routeNativeElement!
       expect(page.querySelector('h1')?.textContent).withContext(entry.name).toBeTruthy()
       expect(page.querySelector('input[type="checkbox"]')).withContext(entry.name).toBeTruthy()

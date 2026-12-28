@@ -1,3 +1,4 @@
+import { inject } from '@angular/core'
 import { RecipesService } from './recipes.service'
 import { RecipeImgSrcPipe } from './recipe-img-src.pipe'
 import { Routes } from '@angular/router'
@@ -100,4 +101,10 @@ const children: Routes = [
   { path: 'brownies-vegan', component: BrowniesVeganComponent }
 ]
 
-export const routes: Routes = [{ path: '', providers: [RecipesService, RecipeImgSrcPipe], children }]
+export const routes: Routes = [{ path: '', providers: [RecipesService, RecipeImgSrcPipe], children: children.map(route => ({
+  ...route,
+  title: () => {
+    const recipe = inject(RecipesService).entries.find(entry => entry.link === route.path)
+    return (recipe?.name ?? 'Rezepte') + ' | WUZA'
+  }
+})) }]

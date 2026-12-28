@@ -3,7 +3,12 @@
     <swiper-container wuzaSwiper init="false" [config]="swiperConfig" [paused]="motion.paused || images.length < 2">
       @for (img of images; track img) {
         <swiper-slide lazy="true">
-          <img loading="lazy" [src]="img.path" [alt]="img.altText" [attr.title]="img.title">
+          <figure>
+            <img loading="lazy" [src]="img.path" [alt]="img.altText ?? ''" [attr.title]="img.title">
+            @if (img.title?.trim(); as caption) {
+              <figcaption>{{ caption }}</figcaption>
+            }
+          </figure>
         </swiper-slide>
       }
     </swiper-container>

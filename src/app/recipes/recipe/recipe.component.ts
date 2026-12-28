@@ -28,18 +28,12 @@ export class RecipeComponent implements OnInit {
     this.images = this.genericImageGenerator(link, this.recipesService.imageCountByLink(link))
   }
 
-  // TODO temp... image must be named (incl alt text) in the content components
   private genericImageGenerator(link: string, imageCount: number): ImageSliderImage[] {
     const images = [this.srcPipe.transform(link)]
     for(let i = 1; i <= imageCount; i++) {
       images.push(this.srcPipe.transform(link, i))
     }
-    return images.map((img, _index) => ({
-        path: img,
-        title: link, // TODO...
-        altText: link // TODO...
-      }))
-
+    return images.map(path => ({ path, altText: this.title ?? link }))
   }
 
 }
